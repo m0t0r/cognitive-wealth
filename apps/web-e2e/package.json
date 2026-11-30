@@ -21,7 +21,7 @@
     "@repo/portfolio": "workspace:*",
     "@repo/testing": "workspace:*",
     "@repo/typescript-config": "workspace:*",
-    "@testcontainers/postgresql": "12.2.1",
+    "@testcontainers/postgresql": "12.2.2",
     "@testcontainers/redis": "12.2.1",
     "@types/node": "26.6.5",
     "drizzle-orm": "0.45.4",

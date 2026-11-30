@@ -19,7 +19,7 @@
     "@repo/portfolio": "workspace:*",
     "@repo/testing": "workspace:*",
     "drizzle-orm": "0.45.4",
-    "incur": "0.7.1"
+    "incur": "0.9.0"
   },
   "devDependencies": {
     "@repo/typescript-config": "workspace:*",
