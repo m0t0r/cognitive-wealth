@@ -9,7 +9,7 @@
 # Remote cache (optional): --build-arg TURBO_TEAM=<team> --secret id=turbo_token,env=TURBO_TOKEN
 
 # --- base: Node LTS + pnpm (version from the root package.json's `packageManager`)
-FROM node:24.22.2-trixie-slim@sha256:0820eaa85e07d0490446dd01d14707e17e6108a36988cf374899cd057eb3812d AS base
+FROM node:24.24.0-trixie-slim@sha256:dba4ec110a0d6a2f5c030319586a231e634325e344b80577e25f9cbf303aa6f7 AS base
 ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0 \
     NEXT_TELEMETRY_DISABLED=1
 WORKDIR /app
@@ -56,7 +56,7 @@ RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store \
     pnpm --filter @repo/db deploy --prod --legacy --store-dir /pnpm/store /out/db
 
 # --- migrate: one-shot job, connects as the DDL-owning `migrator` role
-FROM gcr.io/distroless/nodejs24-debian13:nonroot@sha256:b8cec4b2f2126ff7bd034ec9ac207ffb3272667dfdc48376e3b035d3270549ba AS migrate
+FROM gcr.io/distroless/nodejs24-debian13:nonroot@sha256:5fdb66b60fd1637afb585b529db7d4a3c58df77d6deecae93e6fb918844497fe AS migrate
 WORKDIR /app
 ENV NODE_ENV=production
 # Owned by root and read-only to the `nonroot` (65532) user that runs it.
@@ -65,7 +65,7 @@ USER nonroot
 CMD ["src/migrate.ts"]
 
 # --- web: distroless (no shell or package manager), non-root, code not writable by the process
-FROM gcr.io/distroless/nodejs24-debian13:nonroot@sha256:b8cec4b2f2126ff7bd034ec9ac207ffb3272667dfdc48376e3b035d3270549ba AS web
+FROM gcr.io/distroless/nodejs24-debian13:nonroot@sha256:5fdb66b60fd1637afb585b529db7d4a3c58df77d6deecae93e6fb918844497fe AS web
 WORKDIR /app
 ENV NODE_ENV=production \
     NEXT_TELEMETRY_DISABLED=1 \
